@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carolina Ruiz | Digital Marketing & Analytics Specialist</title>
+  <meta name="description" content="Especialista en Marketing Digital y Analítica: implementación de GA4, Google Tag Manager, Google Ads y tracking de conversiones para mejorar el ROI de tus campañas.">
+  <meta name="keywords" content="Google Analytics 4, Google Tag Manager, Google Ads, Performance Marketing, Conversion Tracking, Digital Marketing Specialist">
+  <meta name="author" content="Carolina Ruiz">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Carolina Ruiz | Digital Marketing & Analytics Specialist">
+  <meta property="og:description" content="Implementación de GA4, GTM, Google Ads y estrategias de performance marketing basadas en datos.">
+  <meta property="og:type" content="website">
+
+  <!-- ================================================================
+       GOOGLE TAG MANAGER — Insertar el snippet de <head> de GTM aquí
+       Ejemplo:
+       <script>(function(w,d,s,l,i){...})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+       ================================================================ -->
+
+  <!-- ================================================================
+       GOOGLE ANALYTICS (GA4) — Insertar el snippet gtag.js aquí si no
+       se gestiona a través de GTM
+       Ejemplo:
+       <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+       <script>
+         window.dataLayer = window.dataLayer || [];
+         function gtag(){dataLayer.push(arguments);}
+         gtag('js', new Date());
+         gtag('config', 'G-XXXXXXXXXX');
+       </script>
+       ================================================================ -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ================================================================
+       GOOGLE TAG MANAGER (noscript) — Insertar inmediatamente después
+       de la apertura de <body>
+       Ejemplo:
+       <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+       height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+       ================================================================ -->
+
+  <!-- Skip link for accessibility -->
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-container" aria-label="Navegación principal">
+      <a href="#hero" class="nav-logo">Carolina<span>Ruiz</span></a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#about" class="nav-link">Sobre mí</a></li>
+        <li><a href="#services" class="nav-link">Servicios</a></li>
+        <li><a href="#portfolio" class="nav-link">Proyectos</a></li>
+        <li><a href="#analytics-demo" class="nav-link">Analytics Demo</a></li>
+        <li><a href="#contact" class="nav-link">Contacto</a></li>
+        <li><a href="#contact" class="nav-cta" id="navCtaBtn" data-event="contact_click" data-event-category="navigation" data-event-label="nav_cta">Contáctame</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="hero" data-scroll-section="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Marketing Digital &amp; Analítica de Datos</p>
+          <h1 class="hero-title">
+            Digital Marketing &amp; Analytics Specialist
+          </h1>
+          <p class="hero-subtitle">
+            Diseño e implemento mediciones precisas en <strong>Google Analytics 4</strong> y
+            <strong>Google Tag Manager</strong>, y gestiono campañas de <strong>Google Ads</strong>
+            orientadas a performance, para que cada decisión de marketing esté respaldada por datos reales.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary" id="heroContactBtn"
+               data-event="contact_click" data-event-category="cta" data-event-label="hero_contact_me">
+              Contáctame
+            </a>
+            <a href="assets/CV-Carolina-Ruiz.pdf" class="btn btn-secondary" id="heroDownloadCvBtn" download
+               data-event="cv_download" data-event-category="cta" data-event-label="hero_download_cv">
+              Descargar CV
+            </a>
+          </div>
+
+          <ul class="hero-stats">
+            <li><span class="stat-number">40+</span><span class="stat-label">Cuentas GA4 / GTM implementadas</span></li>
+            <li><span class="stat-number">3.2M+</span><span class="stat-label">USD en spend gestionado en Ads</span></li>
+            <li><span class="stat-number">98%</span><span class="stat-label">Precisión de tracking entregado</span></li>
+          </ul>
+        </div>
+
+        <!-- Signature element: live "analytics dashboard" mock-up -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="dashboard-card">
+            <div class="dashboard-header">
+              <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+              <span class="dashboard-title">realtime_overview.ga4</span>
+            </div>
+            <div class="dashboard-body">
+              <div class="metric-row">
+                <span class="metric-label">Usuarios activos</span>
+                <span class="metric-value" id="metricUsers">0</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Conversiones</span>
+                <span class="metric-value" id="metricConversions">0</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">CTR Google Ads</span>
+                <span class="metric-value" id="metricCtr">0%</span>
+              </div>
+              <div class="chart-bars" id="chartBars" role="img" aria-label="Gráfico de sesiones por canal">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="dashboard-footer">
+                <span class="event-pill">event: <code>purchase</code></span>
+                <span class="event-pill">event: <code>generate_lead</code></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-cue">
+        <span></span>
+        <small>Desplázate</small>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section about" id="about" data-scroll-section="about">
+      <div class="section-inner about-grid">
+        <div class="about-text">
+          <p class="eyebrow">Sobre mí</p>
+          <h2 class="section-title">Convierto datos dispersos en decisiones de marketing claras</h2>
+          <p class="about-paragraph">
+            Soy especialista en Marketing Digital y Analítica con más de 6 años de experiencia ayudando a
+            empresas B2B y e-commerce a entender qué funciona realmente en sus canales digitales. Diseño
+            arquitecturas de medición en <strong>GA4</strong> y <strong>Google Tag Manager</strong>, configuro
+            seguimiento de conversiones confiable y gestiono campañas de <strong>Google Ads</strong> con foco en
+            CPA y ROAS, no en vanity metrics.
+          </p>
+          <p class="about-paragraph">
+            Mi trabajo combina la parte técnica (tagging, data layers, eventos personalizados) con la
+            estratégica (análisis de funnel, segmentación de audiencias y reporting ejecutivo), para que los
+            equipos de marketing tomen decisiones basadas en evidencia y no en intuición.
+          </p>
+
+          <h3 class="subheading">Habilidades</h3>
+          <ul class="skills-list">
+            <li>Google Analytics 4 (GA4)</li>
+            <li>Google Tag Manager (GTM)</li>
+            <li>Google Ads (Search, Display, PMax)</li>
+            <li>Conversion &amp; Event Tracking</li>
+            <li>Looker Studio / Reporting</li>
+            <li>SEO Técnico &amp; Core Web Vitals</li>
+            <li>A/B Testing &amp; CRO</li>
+            <li>SQL &amp; BigQuery (básico-intermedio)</li>
+          </ul>
+
+          <h3 class="subheading">Certificaciones</h3>
+          <div class="certifications">
+            <span class="cert-badge">Google Analytics 4 Certification</span>
+            <span class="cert-badge">Google Ads Search Certification</span>
+            <span class="cert-badge">Google Tag Manager Fundamentals</span>
+            <span class="cert-badge">Google Ads Measurement Certification</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICES ===================== -->
+    <section class="section services" id="services" data-scroll-section="services">
+      <div class="section-inner">
+        <p class="eyebrow">Servicios</p>
+        <h2 class="section-title">En qué puedo ayudar a tu marketing</h2>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon icon-blue" aria-hidden="true">GA4</div>
+            <h3>Configuración de Google Analytics 4</h3>
+            <p>Implementación completa de GA4: eventos, parámetros personalizados, audiencias y conexión con BigQuery.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon icon-purple" aria-hidden="true">GTM</div>
+            <h3>Implementación de Google Tag Manager</h3>
+            <p>Arquitectura de contenedores, data layers y triggers para un tracking limpio, escalable y mantenible.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon icon-orange" aria-hidden="true">Ads</div>
+            <h3>Gestión de Campañas de Google Ads</h3>
+            <p>Estrategia, estructura de cuentas y optimización continua de campañas Search, Display y Performance Max.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon icon-pink" aria-hidden="true">SEO</div>
+            <h3>SEO &amp; Análisis de Performance</h3>
+            <p>Auditorías técnicas, Core Web Vitals y análisis de comportamiento para mejorar tráfico y conversión orgánica.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon icon-green" aria-hidden="true">CVR</div>
+            <h3>Tracking de Conversiones</h3>
+            <p>Definición y medición de eventos clave de negocio: leads, compras, registros y micro-conversiones.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PORTFOLIO ===================== -->
+    <section class="section portfolio" id="portfolio" data-scroll-section="portfolio">
+      <div class="section-inner">
+        <p class="eyebrow">Proyectos</p>
+        <h2 class="section-title">Casos de estudio seleccionados</h2>
+
+        <div class="portfolio-grid">
+          <article class="project-card">
+            <div class="project-image proj-blue" data-label="E-commerce / GA4"></div>
+            <div class="project-body">
+              <h3>Migración a GA4 para retail online</h3>
+              <p>Migración completa de Universal Analytics a GA4 con seguimiento avanzado de e-commerce y recuperación del 100% de los eventos de compra.</p>
+              <a href="#" class="btn btn-outline" id="project1ViewBtn"
+                 data-event="case_study_click" data-event-category="portfolio" data-event-label="ecommerce_ga4_migration">
+                Ver caso de estudio
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image proj-purple" data-label="SaaS B2B / GTM"></div>
+            <div class="project-body">
+              <h3>Tracking de leads para SaaS B2B</h3>
+              <p>Diseño de data layer y eventos personalizados en GTM para medir el funnel completo, desde visita hasta cliente cerrado en CRM.</p>
+              <a href="#" class="btn btn-outline" id="project2ViewBtn"
+                 data-event="case_study_click" data-event-category="portfolio" data-event-label="saas_b2b_lead_tracking">
+                Ver caso de estudio
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image proj-orange" data-label="Google Ads / Performance"></div>
+            <div class="project-body">
+              <h3>Reducción de CPA en campañas de Ads</h3>
+              <p>Reestructuración de cuenta de Google Ads y optimización de pujas que redujo el CPA en un 34% en tres meses.</p>
+              <a href="#" class="btn btn-outline" id="project3ViewBtn"
+                 data-event="case_study_click" data-event-category="portfolio" data-event-label="ads_cpa_reduction">
+                Ver caso de estudio
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ANALYTICS DEMO ===================== -->
+    <section class="section analytics-demo" id="analytics-demo" data-scroll-section="analytics-demo">
+      <div class="section-inner">
+        <p class="eyebrow">Demo de Analítica</p>
+        <h2 class="section-title">Cada botón de esta página está siendo medido</h2>
+        <p class="section-lead">
+          Esta sección es un ejemplo en vivo de cómo estructuro el tracking de eventos: cada acción tiene un
+          ID único y atributos <code>data-event</code> listos para mapear en Google Tag Manager.
+        </p>
+
+        <div class="demo-grid">
+          <button class="demo-btn demo-btn-whatsapp" id="demoWhatsappBtn"
+                  data-event="whatsapp_click" data-event-category="engagement" data-event-label="demo_whatsapp">
+            <span class="demo-icon" aria-hidden="true">💬</span>
+            WhatsApp
+          </button>
+
+          <button class="demo-btn" id="demoEmailBtn"
+                  data-event="email_click" data-event-category="engagement" data-event-label="demo_email">
+            <span class="demo-icon" aria-hidden="true">✉️</span>
+            Enviar Email
+          </button>
+
+          <button class="demo-btn" id="demoDownloadCvBtn"
+                  data-event="cv_download" data-event-category="engagement" data-event-label="demo_cv_download">
+            <span class="demo-icon" aria-hidden="true">⬇️</span>
+            Descargar CV
+          </button>
+
+          <button class="demo-btn" id="demoConsultationBtn"
+                  data-event="consultation_click" data-event-category="engagement" data-event-label="demo_schedule_consultation">
+            <span class="demo-icon" aria-hidden="true">📅</span>
+            Agendar Consultoría
+          </button>
+
+          <button class="demo-btn" id="demoViewPortfolioBtn"
+                  data-event="portfolio_view_click" data-event-category="engagement" data-event-label="demo_view_portfolio">
+            <span class="demo-icon" aria-hidden="true">🗂️</span>
+            Ver Portafolio
+          </button>
+        </div>
+
+        <div class="event-log" id="eventLog" aria-live="polite">
+          <p class="event-log-title">dataLayer events <span>(simulación en consola y en pantalla)</span></p>
+          <ul id="eventLogList" class="event-log-list">
+            <li class="event-log-empty">Interactúa con los botones para ver los eventos disparados…</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section contact" id="contact" data-scroll-section="contact">
+      <div class="section-inner contact-grid">
+        <div class="contact-intro">
+          <p class="eyebrow">Contacto</p>
+          <h2 class="section-title">Hablemos de tu próxima campaña</h2>
+          <p class="section-lead">
+            Cuéntame sobre tu proyecto y te responderé en menos de 24 horas con los próximos pasos.
+          </p>
+
+          <ul class="contact-info-list">
+            <li>
+              <a href="mailto:carolina.ruiz@example.com" id="contactEmailLink"
+                 data-event="email_click" data-event-category="contact" data-event-label="contact_section_email">
+                carolina.ruiz@example.com
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/573001234567" target="_blank" rel="noopener noreferrer" id="contactWhatsappLink"
+                 data-event="whatsapp_click" data-event-category="contact" data-event-label="contact_section_whatsapp">
+                +57 300 123 4567 (WhatsApp)
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" required minlength="2" autocomplete="name">
+            <span class="form-error" id="nameError" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+            <span class="form-error" id="emailError" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="company">Empresa</label>
+            <input type="text" id="company" name="company" autocomplete="organization">
+            <span class="form-error" id="companyError" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+            <span class="form-error" id="messageError" role="alert"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit" id="contactSubmitBtn"
+                  data-event="form_submit" data-event-category="contact" data-event-label="contact_form_submit">
+            Enviar mensaje
+          </button>
+
+          <p class="form-success" id="formSuccess" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">Carolina<span>Ruiz</span></a>
+        <p>Digital Marketing &amp; Analytics Specialist</p>
+      </div>
+
+      <ul class="footer-links">
+        <li>
+          <a href="https://www.linkedin.com/in/carolina-ruiz-marketing" target="_blank" rel="noopener noreferrer" id="footerLinkedinLink"
+             data-event="linkedin_click" data-event-category="footer" data-event-label="footer_linkedin">
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a href="mailto:carolina.ruiz@example.com" id="footerEmailLink"
+             data-event="email_click" data-event-category="footer" data-event-label="footer_email">
+            Email
+          </a>
+        </li>
+        <li>
+          <a href="https://wa.me/573001234567" target="_blank" rel="noopener noreferrer" id="footerWhatsappLink"
+             data-event="whatsapp_click" data-event-category="footer" data-event-label="footer_whatsapp">
+            WhatsApp
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="currentYear"></span> Carolina Ruiz. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <a href="#hero" class="back-to-top" id="backToTopBtn" aria-label="Volver arriba"
+     data-event="back_to_top_click" data-event-category="navigation" data-event-label="back_to_top">↑</a>
+
+  <a href="https://wa.me/573001234567" target="_blank" rel="noopener noreferrer" class="float-whatsapp" id="floatWhatsappBtn"
+     aria-label="Escribir por WhatsApp"
+     data-event="whatsapp_click" data-event-category="floating" data-event-label="floating_whatsapp">
+    <span aria-hidden="true">💬</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
